@@ -1,3 +1,7 @@
+## 2.1.2 – 2026-11-30
+- Fix public-link previews and exports on Nextcloud 34.
+- Checked and proved working well on NC34
+
 ## 2.1.1 – 2026-11-27
 - Prepared for a new release
 - Checked and proved working well on NC34 as well
