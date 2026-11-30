@@ -44,6 +44,24 @@ class PageControllerTest extends TestCase {
         self::assertStringContainsString('title="Grüße"', $response->getParams()['htmlContent']);
     }
 
+    public function testPreviewProvidesEscapedRawHeadersWithWorkingToggleTarget(): void {
+        $response = $this->controller('Body', addressHeaders: "X-Trace: first\r\n\tcontinued\r\n"
+            . "X-Trace: second\r\nX-Unsafe: <script>alert(1)</script>\r\n")->emlPrint();
+        self::assertStringContainsString("X-Trace: first\n\tcontinued\nX-Trace: second", $response->getParams()['rawHeaders']);
+        $html = $response->render();
+        $document = new \DOMDocument();
+        $document->loadHTML($html, LIBXML_NONET);
+        $xpath = new \DOMXPath($document);
+        $button = $xpath->query('//*[@id="toggle-raw-headers"]')->item(0);
+        self::assertNotNull($button);
+        self::assertSame('false', $button->getAttribute('aria-expanded'));
+        $region = $document->getElementById($button->getAttribute('aria-controls'));
+        self::assertNotNull($region);
+        self::assertTrue($region->hasAttribute('hidden'));
+        self::assertStringContainsString('X-Unsafe: <script>alert(1)</script>', $region->textContent);
+        self::assertSame(0, $region->getElementsByTagName('script')->length);
+    }
+
     public function testPrintingEmptyHtmlDoesNotDereferenceMissingBody(): void {
         $response = $this->controller('<html><head><title>Empty</title></head><body></body></html>', 'text/html')->emlPrint(true);
         self::assertSame('printcontent', $response->getTemplateName());

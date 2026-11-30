@@ -93,7 +93,7 @@ import { isPublicShare, getSharingToken } from '@nextcloud/sharing/public'
 					if (toggleRawHeadersButton) {
 						toggleRawHeadersButton.addEventListener('click', () => {
 
-							const emailRawHeadersElement = document.getElementById(toggleRawHeadersButton.getAttribute('aria-controls') || '')
+							const emailRawHeadersElement = sidebar.querySelector('#' + toggleRawHeadersButton.getAttribute('aria-controls'))
 							if (!emailRawHeadersElement) {
 								return
 							}

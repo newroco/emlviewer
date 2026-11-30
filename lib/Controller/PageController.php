@@ -269,6 +269,7 @@ class PageController extends Controller {
             $params['date'] = preg_replace('/\W\w+\s*(\W*)$/', '$1', $message->getHeaderValue('Date') ?? '');
             $params['subject'] = $message->getHeaderValue('subject');
             $params['textContent'] = $message->getTextContent();
+            $params['rawHeaders'] = $this->getRawHeaders();
             $params['htmlContent'] = $this->getEmailHTMLContent($message);
             $params['attachments'] = Array();
             //handle attachments

@@ -2,6 +2,7 @@
 - Fix public-link previews and exports on Nextcloud 34.
 - Checked and proved working well on NC34
 - Added raw header display functionality
+- Fix merged raw-header wiring that caused successful previews to display a server error.
 
 ## 2.1.1 – 2026-11-27
 - Prepared for a new release
