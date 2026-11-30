@@ -77,8 +77,12 @@ try {
     $own = http_build_query(['eml_file' => $rootPath]);
     [$status, $html] = request($route . 'emlparse?' . $own, $cookie);
     check($status === 200 && str_contains($html, 'EML Viewer sample email'), 'Authenticated EML preview with spaces, plus and Unicode');
-    check(str_contains($html, 'Prüfempfänger Drei') && str_contains($html, 'Prüfabsender') && str_contains($html, 'Prüfkopie')
-        && !str_contains($html, '=?utf-8?'), 'MIME-encoded address names are decoded in the preview');
+    $previewDocument = new DOMDocument('1.0', 'UTF-8');
+    $previewDocument->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET);
+    $previewHeaders = implode("\n", array_map(fn ($header) => $header->textContent,
+        iterator_to_array((new DOMXPath($previewDocument))->query('//p/strong'))));
+    check(str_contains($previewHeaders, 'Prüfempfänger Drei') && str_contains($previewHeaders, 'Prüfabsender') && str_contains($previewHeaders, 'Prüfkopie')
+        && !str_contains($previewHeaders, '=?utf-8?'), 'MIME-encoded address names are decoded in the preview');
     check(str_contains($html, 'data:image/png;base64,'), 'CID image with a different filename is embedded');
     check(str_contains($html, 'notes &amp; details.txt'), 'Attachment filenames are escaped');
     [$status, $pdf] = request($route . 'pdf?' . $own, $cookie);
