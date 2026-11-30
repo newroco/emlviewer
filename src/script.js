@@ -89,6 +89,7 @@ import { isPublicShare, getSharingToken } from '@nextcloud/sharing/public'
 						})
 
 					}
+					const toggleRawHeadersButton = sidebar.querySelector('#toggle-raw-headers')
 					if (toggleRawHeadersButton) {
 						toggleRawHeadersButton.addEventListener('click', () => {
 
