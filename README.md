@@ -1,6 +1,5 @@
 # Eml Viewer
-This is a nextcloud app which provides an email preview functionality. 
-It creates preview for .eml files and displays it as a modal. It also provides an easy PDF export function.
+Eml Viewer is a Nextcloud app for previewing `.eml` files in a modal. It also lets you export messages as PDFs, inspect full email headers, raw message data and use a printer-friendly view.
 
 # :zap: Requirements
 This version supports Nextcloud 34 and 35 and requires 64-bit PHP 8.3–8.5 with the
@@ -15,11 +14,10 @@ sudo service apache2 reload
 
 # :rocket: Installation
 
-To install it simply copy and paste the application into the apps directory of your nextcloud server instance. 
-After that log into nextcloud and if you have admin rights navigate to your account > Apps and press the search button at the top.
-Look for "Eml Viewer" and press enable. 
-When done press home button and now you should see a preview each time you click to open a .eml file.
+Install Eml Viewer from the [Nextcloud App Store](https://apps.nextcloud.com/apps/emlviewer) under **Apps → Files**.
+
+To install manually, extract a release compatible with your Nextcloud version into your server's `apps` directory. Then, as an administrator, open **Apps**, search for **Eml Viewer**, and enable it. Eml files will then open in the preview.
 
 # :rocket: Updating
 
-After replacing the app folder, please make sure to install any new dependencies and disable then enable the app once more.
+After replacing the app folder, install any new dependencies, then disable and re-enable Eml Viewer.
