@@ -15,6 +15,14 @@
             <button type="button" id="printButton">Print</button>
         </div>
         <?php include __DIR__ . '/email_headers.php'; ?>
+        <?php if (!empty($_['attachments'])): ?>
+            <p>Attachments:</p>
+            <ul>
+                <?php foreach ($_['attachments'] as $index => $filename): ?>
+                    <li><a href="<?php p($_['urlAttachment'] . $index) ?>"><?php p($filename) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
         <article class="emlviewer-print-content">
             <?php print_unescaped($_['htmlContent']) ?>
         </article>

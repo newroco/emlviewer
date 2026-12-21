@@ -68,6 +68,19 @@ class PageControllerTest extends TestCase {
         self::assertStringContainsString('alice@example.com', $response->render());
     }
 
+    public function testPrintViewLinksToAttachments(): void {
+        $body = "--mixed\r\nContent-Type: text/plain\r\n\r\nHello\r\n";
+        foreach (['a&b.pdf', 'two.txt'] as $name) {
+            $body .= "--mixed\r\nContent-Type: application/octet-stream\r\n"
+                . "Content-Disposition: attachment; filename=\"$name\"\r\n\r\nData\r\n";
+        }
+        $response = $this->controller($body . "--mixed--\r\n", 'multipart/mixed; boundary="mixed"')->emlPrint(true);
+        $html = $response->render();
+        $prefix = $response->getParams()['urlAttachment'];
+        self::assertStringContainsString('href="' . htmlspecialchars($prefix . '0') . '">a&amp;b.pdf</a>', $html);
+        self::assertStringContainsString('href="' . htmlspecialchars($prefix . '1') . '">two.txt</a>', $html);
+    }
+
     public function testPdfUsesNextcloudTemporaryStorage(): void {
         $response = $this->controller('Grüße from a plain text email')->pdfPrint();
         self::assertSame(200, $response->getStatus());
